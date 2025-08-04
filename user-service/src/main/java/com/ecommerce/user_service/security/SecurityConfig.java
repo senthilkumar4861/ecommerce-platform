@@ -34,6 +34,9 @@ public class SecurityConfig {
                     "/swagger-ui.html",
                     "/api/auth/**"
                 ).permitAll()
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/api/vendor/**").hasAnyRole("VENDOR", "ADMIN")
+                .requestMatchers("/api/user/**").hasAnyRole("USER", "VENDOR", "ADMIN")
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
